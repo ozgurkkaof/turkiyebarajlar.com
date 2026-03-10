@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <h1>Yazılar</h1>
+  <p>Türkiye barajları ve su kaynakları hakkında güncel haberler ve analizler.</p>
+</section>
+
+<section class="section">
+  <div class="article-list article-list--full">
+    <% articles.forEach(article => { %>
+    <article class="article-card">
+      <div class="article-meta">
+        <time datetime="<%= article.date %>"><%= new Date(article.date).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+        <% article.tags.forEach(tag => { %>
+          <span class="tag"><%= tag %></span>
+        <% }) %>
+      </div>
+      <h2><a href="/yazilar/<%= article.slug %>"><%= article.title %></a></h2>
+      <p><%= article.summary %></p>
+      <a href="/yazilar/<%= article.slug %>" class="read-more">Devamını oku →</a>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

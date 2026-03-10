@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<article class="article-page">
+  <header class="article-header">
+    <div class="article-meta">
+      <time datetime="<%= article.date %>"><%= new Date(article.date).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+      <% article.tags.forEach(tag => { %>
+        <span class="tag"><%= tag %></span>
+      <% }) %>
+    </div>
+    <h1><%= article.title %></h1>
+    <p class="article-summary"><%= article.summary %></p>
+  </header>
+
+  <div class="article-body">
+    <%- article.content %>
+  </div>
+
+  <% if (relatedDam) { %>
+  <div class="related-dam">
+    <h3>İlgili Baraj: <%= relatedDam.name %></h3>
+    <div class="level-bar">
+      <div class="level-fill" style="width: <%= relatedDam.currentLevelPercent %>%"></div>
+    </div>
+    <p>Güncel doluluk: <strong><%= relatedDam.currentLevelPercent %>%</strong></p>
+    <a href="/barajlar/<%= relatedDam.id %>" class="read-more">Baraj detaylarına git →</a>
+  </div>
+  <% } %>
+</article>
+
+<p class="back-link"><a href="/yazilar">← Tüm yazılara dön</a></p>
+
+<%- include('partials/footer') %>
