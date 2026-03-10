@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <h1>Türkiye Barajları</h1>
+  <p>Türkiye'deki başlıca barajların güncel doluluk oranları ve teknik bilgileri.</p>
+</section>
+
+<section class="section">
+  <div class="cards">
+    <% dams.forEach(dam => { %>
+    <div class="card">
+      <div class="card-header">
+        <h3><a href="/barajlar/<%= dam.id %>"><%= dam.name %></a></h3>
+        <span class="region"><%= dam.region %></span>
+      </div>
+      <div class="level-bar">
+        <div class="level-fill" style="width: <%= dam.currentLevelPercent %>%"></div>
+      </div>
+      <div class="card-stats">
+        <span class="stat"><strong><%= dam.currentLevelPercent %>%</strong> doluluk</span>
+        <span class="stat"><strong><%= dam.river %></strong> nehri</span>
+        <span class="stat"><strong><%= dam.city %></strong></span>
+      </div>
+      <div class="card-stats">
+        <span class="stat">Kapasite: <strong><%= dam.capacity.toLocaleString('tr-TR') %> hm³</strong></span>
+        <span class="stat">Yapım: <strong><%= dam.yearCompleted %></strong></span>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Türkiye Barajlarının Güncel Su Seviyeleri</h1>
+  <p>Türkiye genelindeki başlıca barajların anlık doluluk oranlarını ve haberlerini takip edin.</p>
+</section>
+
+<section class="section">
+  <h2>Öne Çıkan Barajlar</h2>
+  <div class="cards">
+    <% dams.forEach(dam => { %>
+    <div class="card">
+      <div class="card-header">
+        <h3><a href="/barajlar/<%= dam.id %>"><%= dam.name %></a></h3>
+        <span class="region"><%= dam.region %></span>
+      </div>
+      <div class="level-bar">
+        <div class="level-fill" style="width: <%= dam.currentLevelPercent %>%"></div>
+      </div>
+      <div class="card-stats">
+        <span class="stat">
+          <strong><%= dam.currentLevelPercent %>%</strong> doluluk
+        </span>
+        <span class="stat">
+          <strong><%= dam.river %></strong> nehri
+        </span>
+        <span class="stat">
+          <strong><%= dam.city %></strong>
+        </span>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+  <p class="view-all"><a href="/barajlar">Tüm barajları görüntüle →</a></p>
+</section>
+
+<section class="section">
+  <h2>Son Yazılar</h2>
+  <div class="article-list">
+    <% articles.forEach(article => { %>
+    <article class="article-card">
+      <div class="article-meta">
+        <time datetime="<%= article.date %>"><%= new Date(article.date).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+        <% article.tags.slice(0, 2).forEach(tag => { %>
+          <span class="tag"><%= tag %></span>
+        <% }) %>
+      </div>
+      <h3><a href="/yazilar/<%= article.slug %>"><%= article.title %></a></h3>
+      <p><%= article.summary %></p>
+      <a href="/yazilar/<%= article.slug %>" class="read-more">Devamını oku →</a>
+    </article>
+    <% }) %>
+  </div>
+  <p class="view-all"><a href="/yazilar">Tüm yazıları görüntüle →</a></p>
+</section>
+
+<%- include('partials/footer') %>

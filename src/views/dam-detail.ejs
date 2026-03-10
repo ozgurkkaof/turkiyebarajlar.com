@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <h1><%= dam.name %></h1>
+  <p><%= dam.river %> Nehri – <%= dam.city %>, <%= dam.region %></p>
+</section>
+
+<section class="section dam-detail">
+  <div class="detail-grid">
+    <div class="detail-main">
+      <h2>Güncel Su Seviyesi</h2>
+      <div class="big-level">
+        <span class="big-percent"><%= dam.currentLevelPercent %>%</span>
+        <span class="big-label">doluluk oranı</span>
+      </div>
+      <div class="level-bar level-bar--lg">
+        <div class="level-fill" style="width: <%= dam.currentLevelPercent %>%"></div>
+      </div>
+      <p class="updated">Son güncelleme: <%= new Date(dam.lastUpdated).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+    </div>
+
+    <div class="detail-info">
+      <h2>Teknik Bilgiler</h2>
+      <table class="info-table">
+        <tr><th>Nehir</th><td><%= dam.river %></td></tr>
+        <tr><th>İl</th><td><%= dam.city %></td></tr>
+        <tr><th>Bölge</th><td><%= dam.region %></td></tr>
+        <tr><th>Yapım Yılı</th><td><%= dam.yearCompleted %></td></tr>
+        <tr><th>Toplam Kapasite</th><td><%= dam.capacity.toLocaleString('tr-TR') %> hm³</td></tr>
+        <tr><th>Mevcut Doluluk</th><td><%= dam.currentLevel.toLocaleString('tr-TR') %> hm³</td></tr>
+        <tr><th>Normal Su Kotu</th><td><%= dam.maxLevel %> m</td></tr>
+        <tr>
+          <th>Amaç</th>
+          <td><%= dam.purpose.join(', ') %></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<% if (relatedArticles.length > 0) { %>
+<section class="section">
+  <h2>İlgili Yazılar</h2>
+  <div class="article-list">
+    <% relatedArticles.forEach(article => { %>
+    <article class="article-card">
+      <div class="article-meta">
+        <time datetime="<%= article.date %>"><%= new Date(article.date).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }) %></time>
+      </div>
+      <h3><a href="/yazilar/<%= article.slug %>"><%= article.title %></a></h3>
+      <p><%= article.summary %></p>
+      <a href="/yazilar/<%= article.slug %>" class="read-more">Devamını oku →</a>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<p class="back-link"><a href="/barajlar">← Tüm barajlara dön</a></p>
+
+<%- include('partials/footer') %>
